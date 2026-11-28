@@ -1,0 +1,9 @@
+faster-whisper>=1.1.0
+sounddevice>=0.5.0
+numpy>=1.26.0
+rapidfuzz>=3.9.0
+pywin32>=306
+psutil>=6.0.0
+pyyaml>=6.0.1
+#nvidia-cublas-cu12
+#nvidia-cudnn-cu12

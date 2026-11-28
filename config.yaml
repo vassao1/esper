@@ -1,0 +1,51 @@
+# Configuração central do Voice Daemon (Esper)
+
+audio:
+  device: null          # null = microfone padrão do Windows, ou índice numérico (--list-devices)
+  sample_rate: 16000
+  vad_threshold: 0.65    # 0.0 a 1.0 (aumente se ruído ambiente estiver disparando)
+  pre_roll_ms: 200      # Áudio mantido antes da fala para não cortar a primeira sílaba
+  silence_ms: 400       # Tempo de silêncio para encerrar o recorte (endpointing)
+  min_speech_ms: 150    # Ignora estalos/cliques muito curtos
+  max_speech_s: 15.0    # Limite de segurança por clipe
+
+whisper:
+  model: "small"            # tiny | base | small | medium | large-v3-turbo
+  device: "cuda"            # cuda (RTX 4060) | cpu | auto
+  compute_type: "float16"   # int8 | float16 | int8_float16
+  cpu_model: null           # null = usa o mesmo `model` na CPU (ou ex: "base")
+  cpu_compute_type: "int8"  # Quantização usada no modo economia de VRAM (CPU)
+  gpu_cooldown_s: 30        # Segundos após fechar processo pesado antes de voltar pra GPU
+  cpu_only_processes: []    # Ex: ["cs2.exe", "cyberpunk2077.exe"] — libera 100% da VRAM
+  language: "pt"            # Código ISO-639-1 (pt, en) ou null para detecção automática
+  beam_size: 5              # 3–5 = ponto ótimo de precisão + hotwords
+  max_no_speech_prob: 0.65
+  min_avg_logprob: -1.2
+  custom_hotwords:          # Siglas, apps e termos técnicos reforçados sempre
+    - "OBS"
+    - "Discord"
+    - "Chrome"
+    - "VS Code"
+    - "Git"
+    - "Docker"
+    - "Reaper"
+    - "MIDI"
+    - "BPM"
+
+router:
+  min_score: 0.8            # Pontuação mínima (0.0 a 1.0) para executar um plugin
+  prefix: "esper"           # Palavra de prefixo; cada plugin decide se exige (requires_prefix)
+  prefix_aliases:           # Variações fonéticas aceitas automaticamente como o prefixo
+    - "esper"
+    - "ésper"
+    - "espera"
+    - "expert"
+  extended_silence_ms: 1800 # Tolerância a pausas durante escuta estendida ("esper" / "esper anota")
+  extended_timeout_s: 8     # Tempo máximo aguardando você começar a falar após o sinal
+
+feedback:
+  enabled: true             # Ativa/desativa retorno sonoro
+  volume: 0.5               # Volume de 0.0 a 1.0
+  sound_ok: null # Caminho para .ogg, .mp3 ou .wav (ex: "assets/ok.ogg"); null = chime suave
+  sound_error: null # Caminho para .ogg, .mp3 ou .wav (ex: "assets/error.ogg"); null = tom suave
+  sound_listening: null     # Som opcional ao entrar em escuta estendida; null = chime curto suave
